@@ -1,0 +1,17 @@
+[
+  {
+    "id": "repeat-motif",
+    "kind": "repeat",
+    "prompt": "Continue the list in exactly the same pattern, without explanation:\nred green blue | red green blue | red green blue | red green blue | red"
+  },
+  {
+    "id": "code-json",
+    "kind": "code",
+    "prompt": "Extend this JSON array by increasing only the id in each object:\n[{\"id\":1,\"status\":\"ok\"},{\"id\":2,\"status\":\"ok\"},{\"id\":3,\"status\":\"ok\"},{\"id\":4"
+  },
+  {
+    "id": "qa-inference",
+    "kind": "qa",
+    "prompt": "Question: Why can a language model reuse attention keys and values when two requests share an exact token prefix? Give a concise answer with one counterexample.\nAnswer:"
+  }
+]

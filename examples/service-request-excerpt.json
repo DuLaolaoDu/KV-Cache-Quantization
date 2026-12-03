@@ -1,0 +1,7 @@
+{
+  "prompt_token_ids": [21, 22, 23],
+  "output_ids": [31, 32, 33, 34],
+  "first_batch_tokens": 2,
+  "first_packet_ms": 20,
+  "last_packet_ms": 40
+}
