@@ -16,12 +16,14 @@
 
 ## 原始证据
 
-| 条件 | 正式 JSON | 启动日志 | 实际后端 | KV 容量（Token） |
-|---|---|---|---|---:|
-| BF16 | [原始结果](results/01-vllm-bf16-triton-20261214-020327.json) | [完整日志](logs/01-serve-bf16-triton-20261214-020121.log) | `TRITON_ATTN` | 29,120 |
-| FP8 E4M3 | [原始结果](results/01-vllm-fp8-triton-20261214-015952.json) | [完整日志](logs/01-serve-fp8-triton-20261214-015647.log) | `TRITON_ATTN` | 58,240 |
+| 条件       | 正式 JSON                                                  | 启动日志                                                  | 实际后端          | KV 容量（Token） |
+| -------- | -------------------------------------------------------- | ----------------------------------------------------- | ------------- | ------------:|
+| BF16     | [原始结果](results/01-vllm-bf16-triton-20261214-020327.json) | [完整日志](logs/01-serve-bf16-triton-20261214-020121.log) | `TRITON_ATTN` | 29,120       |
+| FP8 E4M3 | [原始结果](results/01-vllm-fp8-triton-20261214-015952.json)  | [完整日志](logs/01-serve-fp8-triton-20261214-015647.log)  | `TRITON_ATTN` | 58,240       |
 
-两份正式 JSON 均为 `schema_version=2`、`status=completed`；逐条核对了请求 ID、输入 Token ID、重复编号和实际输出长度。两份日志均记录了实际启用的注意力后端与 KV 容量，FP8 日志另明确记录了 `fp8_e4m3` 存储格式。未传入自定义量化 Scale 或校准配置；现有日志未明确记录 Scale 的实际来源或数值，本交付不作推断。
+两份正式 JSON 均为 `schema_version=2`、`status=completed`；逐条核对了请求 ID、输入 Token ID、重复编号和实际输出长度。两份日志均记录了实际启用的注意力后端与 KV 容量，FP8 日志另明确记录了 `fp8_e4m3` 存储格式。
+
+**FP8 Scale 来源。** 本次未进行额外校准，也未传入自定义 Scale。事后在实验实例上检查实际使用的 Qwen3-4B 快照：`config.json` 中未配置 `quantization_config`，`model.safetensors.index.json` 的 `weight_map` 未发现 K/V Scale 权重键。按照 [vLLM 0.32.0 的无校准规则](https://docs.vllm.ai/en/v0.32.0/features/quantization/quantized_kvcache/#scale-calibration-approaches)和[该版本的 Scale 加载实现](https://github.com/vllm-project/vllm/blob/v0.32.0/vllm/model_executor/layers/quantization/kv_cache.py)，K/V Scale 来源为框架默认值 `1.0`。这是根据实际快照和版本实现确认的，不是启动日志直接打印的值，也未在运行时逐层读取。
 
 早期自动选择注意力后端时，FP8 的 FlashInfer prefill 内核因 CUDA 编译器和头文件不兼容未能启动。为避免将后端变化混入主对照，两组均显式使用 `TRITON_ATTN`；此前 `FLASH_ATTN` 的 BF16 数据和联调短测均未纳入本表。
 
@@ -29,11 +31,11 @@
 
 TTFT 为客户端收到首个非空输出包的时间；TPOT =（末包时间 − 首包时间）÷（输出 Token 数 − 首包 Token 数），单位为 ms/Token。每条请求每组取 3 轮的中位数，变化率按 `(FP8 / BF16 − 1) × 100%` 计算，负值表示耗时减少。两组 TPOT 复算与原记录均一致。
 
-| 输入长度（Token） | BF16 TTFT（ms） | FP8 TTFT（ms） | 变化 | BF16 TPOT（ms/Token） | FP8 TPOT（ms/Token） | 变化 |
-|---:|---:|---:|---:|---:|---:|---:|
-| 512 | 55.76 | 61.29 | +9.9% | 12.32 | 12.21 | −0.9% |
-| 2048 | 193.86 | 194.85 | +0.5% | 12.60 | 12.40 | −1.6% |
-| 4096 | 418.54 | 417.98 | −0.1% | 12.97 | 12.55 | −3.2% |
+| 输入长度（Token） | BF16 TTFT（ms） | FP8 TTFT（ms） | 变化    | BF16 TPOT（ms/Token） | FP8 TPOT（ms/Token） | 变化    |
+| -----------:| -------------:| ------------:| -----:| -------------------:| ------------------:| -----:|
+| 512         | 55.76         | 61.29        | +9.9% | 12.32               | 12.21              | −0.9% |
+| 2048        | 193.86        | 194.85       | +0.5% | 12.60               | 12.40              | −1.6% |
+| 4096        | 418.54        | 417.98       | −0.1% | 12.97               | 12.55              | −3.2% |
 
 这是 HTTP 服务层结果，不与组员 3 的 CUDA 算子时延做绝对值比较。vLLM 由注意力后端直接消费量化 KV 缓存；本地算子测试则先显式反量化为 BF16 再调用 Attention，两者不是同一条读取路径。此次未做并发吞吐或生成质量评估。
 
