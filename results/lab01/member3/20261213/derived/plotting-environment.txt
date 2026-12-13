@@ -1,0 +1,3 @@
+Python: 3.12.13 | packaged by Anaconda, Inc. | (main, Mar 19 2026, 20:16:45) [MSC v.1942 64 bit (AMD64)]
+matplotlib: 3.11.2
+numpy: 2.5.5

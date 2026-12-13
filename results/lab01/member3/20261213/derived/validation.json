@@ -1,0 +1,35 @@
+{
+  "formal_files": [
+    "01-layer0-member3-20261213-165510/result.json",
+    "01-layers18-35-member3-20261213-165709/result.json"
+  ],
+  "formal_cases": 27,
+  "fp8_cases": 18,
+  "stage_groups": 81,
+  "stage_samples": 243,
+  "smoke_excluded": true,
+  "git_commit": "298c53c586476eb73c92157e342f2a565bcad3ed",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "recorded_weight_hashes_match": true,
+  "saved_model_config_matches": true,
+  "actual_weight_files_rehashed_in_this_review": false,
+  "environment": {
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.3",
+    "cuda": "12.8",
+    "gpu": "NVIDIA vGPU-32GB",
+    "driver": "580.76.05",
+    "attention_backend": "sdpa",
+    "dtype": "torch.bfloat16",
+    "target_config_commit": null
+  },
+  "tests": "15 passed in supplied logs",
+  "raw_zip_sha256": "e2184b12eaa52b55decd9909d110bdf4658b9de32a0e01314e8d734e77d4b9ef",
+  "device_acceptance": {
+    "status": "confirmed_by_user",
+    "confirmed_on": "2026-12-13",
+    "physical_model": "not_recorded"
+  }
+}

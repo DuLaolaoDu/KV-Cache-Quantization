@@ -1,0 +1,25 @@
+============================================ test session starts ============================================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /root/miniconda3/bin/python
+cachedir: .pytest_cache
+rootdir: /root/KV-Cache-Quantization
+configfile: pyproject.toml
+plugins: anyio-4.10.0
+collecting ... collected 15 items
+
+tests/student/test_lab01.py::test_real_fp8_storage_and_zero_head[float8_e4m3fn] PASSED                [  6%]
+tests/student/test_lab01.py::test_real_fp8_storage_and_zero_head[float8_e5m2] PASSED                  [ 13%]
+tests/student/test_lab01.py::test_rejects_nonfinite PASSED                                            [ 20%]
+tests/student/test_lab01.py::test_clipped_input_is_scored_against_original_k PASSED                   [ 26%]
+tests/student/test_lab01_edges.py::test_three_head_hand_calc_underflow_and_clipping[float8_e4m3fn] PASSED [ 33%]
+tests/student/test_lab01_edges.py::test_three_head_hand_calc_underflow_and_clipping[float8_e5m2] PASSED [ 40%]
+tests/student/test_lab01_edges.py::test_all_zero_and_tiny_nonzero_scale_floor[float8_e4m3fn] PASSED   [ 46%]
+tests/student/test_lab01_edges.py::test_all_zero_and_tiny_nonzero_scale_floor[float8_e5m2] PASSED     [ 53%]
+tests/student/test_lab01_edges.py::test_immutability_and_output_dtypes[out_dtype0] PASSED             [ 60%]
+tests/student/test_lab01_edges.py::test_immutability_and_output_dtypes[out_dtype1] PASSED             [ 66%]
+tests/student/test_lab01_edges.py::test_immutability_and_output_dtypes[out_dtype2] PASSED             [ 73%]
+tests/student/test_lab01_edges.py::test_immutability_and_output_dtypes[out_dtype3] PASSED             [ 80%]
+tests/student/test_lab01_edges.py::test_quantize_invalid_inputs PASSED                                [ 86%]
+tests/student/test_lab01_edges.py::test_dequantize_invalid_inputs PASSED                              [ 93%]
+tests/student/test_lab01_edges.py::test_cuda_device_consistency PASSED                                [100%]
+
+============================================ 15 passed in 2.26s =============================================

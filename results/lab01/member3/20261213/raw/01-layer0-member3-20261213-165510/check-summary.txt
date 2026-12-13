@@ -1,0 +1,11 @@
+512-layer-0-bf16 bytes = 2097152 K/V/Attention误差 = 基线
+512-layer-0-tensor bytes = 1048584 K/V/Attention误差 = [0.026132, 0.027083, 0.044359]
+512-layer-0-head bytes = 1048640 K/V/Attention误差 = [0.026036, 0.026641, 0.04278]
+2048-layer-0-bf16 bytes = 8388608 K/V/Attention误差 = 基线
+2048-layer-0-tensor bytes = 4194312 K/V/Attention误差 = [0.026026, 0.026991, 0.059327]
+2048-layer-0-head bytes = 4194368 K/V/Attention误差 = [0.026155, 0.026756, 0.063181]
+4096-layer-0-bf16 bytes = 16777216 K/V/Attention误差 = 基线
+4096-layer-0-tensor bytes = 8388616 K/V/Attention误差 = [0.026494, 0.027017, 0.054084]
+4096-layer-0-head bytes = 8388672 K/V/Attention误差 = [0.026199, 0.026921, 0.06117]
+
+检查通过：9个条件齐全，形状正确，FP8误差达标，各阶段均有3轮。
