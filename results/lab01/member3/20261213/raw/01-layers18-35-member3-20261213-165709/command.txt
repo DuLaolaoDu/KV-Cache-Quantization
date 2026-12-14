@@ -1,0 +1,1 @@
+env PYTHONPATH=/root/KV-Cache-Quantization/src python -m inference_labs 01 --model /root/autodl-tmp/models/qwen3-4b --model-revision 1cfa9a7208912126459214e8b04321603b3df60c --layers 18 35 --repeats 3 --queries 4 --seed 42 --fp8 float8_e4m3fn --output results/01-layers18-35-member3-20261213-165709/result.json 
