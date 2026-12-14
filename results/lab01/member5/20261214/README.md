@@ -146,3 +146,10 @@ offline 没有表现出相对 immediate 的一致 Attention 误差优势：
 - `scale-calibration-attention.png`：分层 Attention 误差图
 - `validation.json`：自动校验摘要
 - `commands.txt`：复现实验命令
+
+## 解码计时说明
+
+K 和 V 的解码现在分别调用同一个 `dequantize` 实现并独立计时。
+诊断实验确认 immediate 与 offline payload 的形状、stride 和 contiguous 状态一致；在相同 payload 下，两者解码时间约为 0.168–0.174 ms。
+
+正式矩阵中不同阶段的 CUDA Event 时间受运行顺序和 GPU 状态影响较大，因此不据此宣称 offline 解码加速。本文的主要结论使用误差、截断比例、存储字节和校准耗时；解码时间仅作为观测值保留。
