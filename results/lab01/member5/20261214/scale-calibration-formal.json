@@ -1,0 +1,2680 @@
+{
+  "schema_version": 1,
+  "experiment": "lab01-scale-calibration-formal",
+  "model": "/root/autodl-tmp/models/qwen3-4b",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "git_commit": "016114f1cc8d379ec0be93dfdacbe06aee7ebe80",
+  "layers": [
+    0,
+    18,
+    35
+  ],
+  "lengths": [
+    512,
+    2048,
+    4096
+  ],
+  "calibration_seeds": [
+    1001,
+    1002
+  ],
+  "test_seeds": [
+    2001,
+    2002,
+    2003
+  ],
+  "queries": 4,
+  "environment": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA vGPU-32GB"
+  },
+  "rows": [
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.025709210573805305,
+      "v_rel_l2": 0.02670408641337259,
+      "attention_rel_l2": 0.0399937105643782,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.000522613525390625,
+      "v_zero_fraction": 2.6702880859375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.3174079954624176,
+        0.2815999984741211,
+        0.27059200406074524
+      ],
+      "encode_v_cuda_ms": [
+        0.2734079957008362,
+        0.27033600211143494,
+        0.2682560086250305
+      ],
+      "decode_k_cuda_ms": [
+        0.310016006231308,
+        0.30748799443244934,
+        0.3101760149002075
+      ],
+      "decode_v_cuda_ms": [
+        0.3043839931488037,
+        0.30486398935317993,
+        0.3089919984340668
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5212159752845764,
+        0.5311999917030334,
+        0.5152000188827515
+      ],
+      "layer": 0,
+      "length": 512,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.025590751140079752,
+      "v_rel_l2": 0.02802893716101767,
+      "attention_rel_l2": 0.04804125295455314,
+      "k_clip_fraction": 1.33514404296875e-05,
+      "v_clip_fraction": 3.0517578125e-05,
+      "k_zero_fraction": 0.000518798828125,
+      "v_zero_fraction": 2.6702880859375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.0942080020904541,
+        0.09011200070381165,
+        0.08912000060081482
+      ],
+      "encode_v_cuda_ms": [
+        0.08816000074148178,
+        0.08905600011348724,
+        0.0870399996638298
+      ],
+      "decode_k_cuda_ms": [
+        0.06998399645090103,
+        0.06982400268316269,
+        0.06963200122117996
+      ],
+      "decode_v_cuda_ms": [
+        0.06963200122117996,
+        0.06860800087451935,
+        0.06963200122117996
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.24969600141048431,
+        0.25971201062202454,
+        0.24128000438213348
+      ],
+      "layer": 0,
+      "length": 512,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02613206042354517,
+      "v_rel_l2": 0.02672420589148671,
+      "attention_rel_l2": 0.0453253292158419,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0005168914794921875,
+      "v_zero_fraction": 2.47955322265625e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.279231995344162,
+        0.26492801308631897,
+        0.23472000658512115
+      ],
+      "encode_v_cuda_ms": [
+        0.24268800020217896,
+        0.23945599794387817,
+        0.23625600337982178
+      ],
+      "decode_k_cuda_ms": [
+        0.31836798787117004,
+        0.30422401428222656,
+        0.3031040132045746
+      ],
+      "decode_v_cuda_ms": [
+        0.3057920038700104,
+        0.3041279911994934,
+        0.3031040132045746
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.514240026473999,
+        0.5153279900550842,
+        0.5150719881057739
+      ],
+      "layer": 0,
+      "length": 512,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026222268934353275,
+      "v_rel_l2": 0.026866106833039943,
+      "attention_rel_l2": 0.042483188777696225,
+      "k_clip_fraction": 1.9073486328125e-06,
+      "v_clip_fraction": 7.62939453125e-06,
+      "k_zero_fraction": 0.0005283355712890625,
+      "v_zero_fraction": 2.47955322265625e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.10249599814414978,
+        0.1013759970664978,
+        0.09929600358009338
+      ],
+      "encode_v_cuda_ms": [
+        0.09932799637317657,
+        0.11686400324106216,
+        0.10127999633550644
+      ],
+      "decode_k_cuda_ms": [
+        0.08060800284147263,
+        0.07884799689054489,
+        0.0785600021481514
+      ],
+      "decode_v_cuda_ms": [
+        0.07875200361013412,
+        0.07785599678754807,
+        0.07715199887752533
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.2764799892902374,
+        0.2734079957008362,
+        0.2734079957008362
+      ],
+      "layer": 0,
+      "length": 512,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02524203600173319,
+      "v_rel_l2": 0.026725923123161886,
+      "attention_rel_l2": 0.04168512491111013,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0005512237548828125,
+      "v_zero_fraction": 1.71661376953125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.2949120104312897,
+        0.27616000175476074,
+        0.2683520019054413
+      ],
+      "encode_v_cuda_ms": [
+        0.2682879865169525,
+        0.2682879865169525,
+        0.23756800591945648
+      ],
+      "decode_k_cuda_ms": [
+        0.29183998703956604,
+        0.2744320034980774,
+        0.3073279857635498
+      ],
+      "decode_v_cuda_ms": [
+        0.3041920065879822,
+        0.312608003616333,
+        0.30428799986839294
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5308480262756348,
+        0.5188800096511841,
+        0.5150719881057739
+      ],
+      "layer": 0,
+      "length": 512,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026201967543724253,
+      "v_rel_l2": 0.028267539401838456,
+      "attention_rel_l2": 0.040117675361643304,
+      "k_clip_fraction": 1.52587890625e-05,
+      "v_clip_fraction": 1.9073486328125e-05,
+      "k_zero_fraction": 0.00054931640625,
+      "v_zero_fraction": 1.9073486328125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.10419200360774994,
+        0.10035199671983719,
+        0.09830400347709656
+      ],
+      "encode_v_cuda_ms": [
+        0.09907200187444687,
+        0.0984639972448349,
+        0.09824000298976898
+      ],
+      "decode_k_cuda_ms": [
+        0.06860800087451935,
+        0.07494399696588516,
+        0.06963200122117996
+      ],
+      "decode_v_cuda_ms": [
+        0.06784000247716904,
+        0.06761600077152252,
+        0.06761600077152252
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.24191999435424805,
+        0.23987199366092682,
+        0.23772799968719482
+      ],
+      "layer": 0,
+      "length": 512,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02587158192563533,
+      "v_rel_l2": 0.026692657322258822,
+      "attention_rel_l2": 0.05196220268613794,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0005369186401367188,
+      "v_zero_fraction": 2.1457672119140625e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.25491198897361755,
+        0.26819199323654175,
+        0.27606400847435
+      ],
+      "encode_v_cuda_ms": [
+        0.270143985748291,
+        0.2693119943141937,
+        0.2662400007247925
+      ],
+      "decode_k_cuda_ms": [
+        0.2751680016517639,
+        0.3051519989967346,
+        0.3039360046386719
+      ],
+      "decode_v_cuda_ms": [
+        0.3017599880695343,
+        0.3017280101776123,
+        0.30105599761009216
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5171200037002563,
+        0.5107520222663879,
+        0.5119680166244507
+      ],
+      "layer": 0,
+      "length": 2048,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.025809582940289295,
+      "v_rel_l2": 0.027029617766351943,
+      "attention_rel_l2": 0.06033438970438252,
+      "k_clip_fraction": 2.384185791015625e-06,
+      "v_clip_fraction": 5.7220458984375e-06,
+      "k_zero_fraction": 0.0005369186401367188,
+      "v_zero_fraction": 2.193450927734375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.09008000046014786,
+        0.08822400122880936,
+        0.08723200112581253
+      ],
+      "encode_v_cuda_ms": [
+        0.08579199761152267,
+        0.08630400151014328,
+        0.08582399785518646
+      ],
+      "decode_k_cuda_ms": [
+        0.070592001080513,
+        0.07062400132417679,
+        0.0676800012588501
+      ],
+      "decode_v_cuda_ms": [
+        0.06860800087451935,
+        0.06860800087451935,
+        0.07500799745321274
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.3048959970474243,
+        0.30003198981285095,
+        0.29763200879096985
+      ],
+      "layer": 0,
+      "length": 2048,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02620593186011464,
+      "v_rel_l2": 0.026716957814484563,
+      "attention_rel_l2": 0.04760123403397735,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0005483627319335938,
+      "v_zero_fraction": 1.621246337890625e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.2815360128879547,
+        0.27427199482917786,
+        0.2807680070400238
+      ],
+      "encode_v_cuda_ms": [
+        0.27136000990867615,
+        0.26924800872802734,
+        0.2672640085220337
+      ],
+      "decode_k_cuda_ms": [
+        0.2693760097026825,
+        0.2693119943141937,
+        0.267520010471344
+      ],
+      "decode_v_cuda_ms": [
+        0.2725760042667389,
+        0.2675839960575104,
+        0.2682879865169525
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5099520087242126,
+        0.5191680192947388,
+        0.5113599896430969
+      ],
+      "layer": 0,
+      "length": 2048,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026028867867089148,
+      "v_rel_l2": 0.02672410687492243,
+      "attention_rel_l2": 0.04737106072587515,
+      "k_clip_fraction": 9.5367431640625e-07,
+      "v_clip_fraction": 9.5367431640625e-07,
+      "k_zero_fraction": 0.0005507469177246094,
+      "v_zero_fraction": 1.71661376953125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.09113600105047226,
+        0.08892799913883209,
+        0.08726400136947632
+      ],
+      "encode_v_cuda_ms": [
+        0.08681599795818329,
+        0.08684799820184708,
+        0.08528000116348267
+      ],
+      "decode_k_cuda_ms": [
+        0.07964800298213959,
+        0.07945600152015686,
+        0.07782399654388428
+      ],
+      "decode_v_cuda_ms": [
+        0.07782399654388428,
+        0.07795199751853943,
+        0.07865600287914276
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.32870399951934814,
+        0.32870399951934814,
+        0.32767999172210693
+      ],
+      "layer": 0,
+      "length": 2048,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.025490365752280895,
+      "v_rel_l2": 0.026720497851366598,
+      "attention_rel_l2": 0.04742652126266238,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0005831718444824219,
+      "v_zero_fraction": 2.0503997802734375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.28911998867988586,
+        0.2873600125312805,
+        0.2744320034980774
+      ],
+      "encode_v_cuda_ms": [
+        0.2853440046310425,
+        0.28038400411605835,
+        0.2826240062713623
+      ],
+      "decode_k_cuda_ms": [
+        0.31808000802993774,
+        0.30748799443244934,
+        0.31254398822784424
+      ],
+      "decode_v_cuda_ms": [
+        0.3041279911994934,
+        0.3041279911994934,
+        0.3031040132045746
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.578719973564148,
+        0.569599986076355,
+        0.5744959712028503
+      ],
+      "layer": 0,
+      "length": 2048,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.02606525198663565,
+      "v_rel_l2": 0.026981118964161003,
+      "attention_rel_l2": 0.048549656595996124,
+      "k_clip_fraction": 1.9073486328125e-06,
+      "v_clip_fraction": 3.337860107421875e-06,
+      "k_zero_fraction": 0.0005817413330078125,
+      "v_zero_fraction": 2.002716064453125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.10239999741315842,
+        0.1003199964761734,
+        0.09830400347709656
+      ],
+      "encode_v_cuda_ms": [
+        0.08806400001049042,
+        0.08671999722719193,
+        0.08540800213813782
+      ],
+      "decode_k_cuda_ms": [
+        0.08025600016117096,
+        0.07980799674987793,
+        0.07884799689054489
+      ],
+      "decode_v_cuda_ms": [
+        0.078015998005867,
+        0.07884799689054489,
+        0.07711999863386154
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.3328000009059906,
+        0.3306879997253418,
+        0.3298879861831665
+      ],
+      "layer": 0,
+      "length": 2048,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02590598899471679,
+      "v_rel_l2": 0.02669603378873383,
+      "attention_rel_l2": 0.0707707278160422,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0005743503570556641,
+      "v_zero_fraction": 2.193450927734375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.300927996635437,
+        0.28064000606536865,
+        0.2746880054473877
+      ],
+      "encode_v_cuda_ms": [
+        0.27456000447273254,
+        0.2712000012397766,
+        0.24249599874019623
+      ],
+      "decode_k_cuda_ms": [
+        0.2805120050907135,
+        0.2704319953918457,
+        0.26895999908447266
+      ],
+      "decode_v_cuda_ms": [
+        0.27612799406051636,
+        0.2709760069847107,
+        0.27139198780059814
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.6950719952583313,
+        0.6963199973106384,
+        0.694271981716156
+      ],
+      "layer": 0,
+      "length": 4096,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.025978353105094932,
+      "v_rel_l2": 0.027045241004838353,
+      "attention_rel_l2": 0.08311064485272057,
+      "k_clip_fraction": 9.5367431640625e-07,
+      "v_clip_fraction": 1.430511474609375e-06,
+      "k_zero_fraction": 0.0005738735198974609,
+      "v_zero_fraction": 2.2172927856445312e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.10444799810647964,
+        0.10252799838781357,
+        0.10035199671983719
+      ],
+      "encode_v_cuda_ms": [
+        0.10035199671983719,
+        0.09932799637317657,
+        0.09916800260543823
+      ],
+      "decode_k_cuda_ms": [
+        0.08003199845552444,
+        0.08089599758386612,
+        0.08089599758386612
+      ],
+      "decode_v_cuda_ms": [
+        0.07977599650621414,
+        0.0798719972372055,
+        0.0798719972372055
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.46563199162483215,
+        0.4607999920845032,
+        0.4590719938278198
+      ],
+      "layer": 0,
+      "length": 4096,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.026207348079127783,
+      "v_rel_l2": 0.0269622288717084,
+      "attention_rel_l2": 0.06600284900523772,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0005621910095214844,
+      "v_zero_fraction": 1.52587890625e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.29388800263404846,
+        0.29183998703956604,
+        0.27750399708747864
+      ],
+      "encode_v_cuda_ms": [
+        0.2743360102176666,
+        0.2734079957008362,
+        0.27136000990867615
+      ],
+      "decode_k_cuda_ms": [
+        0.30822399258613586,
+        0.30822399258613586,
+        0.317440003156662
+      ],
+      "decode_v_cuda_ms": [
+        0.2693119943141937,
+        0.2699199914932251,
+        0.2682879865169525
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.6778879761695862,
+        0.7014399766921997,
+        0.6952959895133972
+      ],
+      "layer": 0,
+      "length": 4096,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.025955580043031546,
+      "v_rel_l2": 0.026951549948383554,
+      "attention_rel_l2": 0.08002622941954243,
+      "k_clip_fraction": 1.430511474609375e-06,
+      "v_clip_fraction": 7.152557373046875e-07,
+      "k_zero_fraction": 0.0005636215209960938,
+      "v_zero_fraction": 1.52587890625e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.09830400347709656,
+        0.09830400347709656,
+        0.09808000177145004
+      ],
+      "encode_v_cuda_ms": [
+        0.09763199836015701,
+        0.09904000163078308,
+        0.09865599870681763
+      ],
+      "decode_k_cuda_ms": [
+        0.08188799768686295,
+        0.08089599758386612,
+        0.08079999685287476
+      ],
+      "decode_v_cuda_ms": [
+        0.0798719972372055,
+        0.08076799660921097,
+        0.0798719972372055
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.46454399824142456,
+        0.4679679870605469,
+        0.4607999920845032
+      ],
+      "layer": 0,
+      "length": 4096,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02610418361215279,
+      "v_rel_l2": 0.02668396517205657,
+      "attention_rel_l2": 0.05181829446535265,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0005719661712646484,
+      "v_zero_fraction": 2.0265579223632812e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.3112959861755371,
+        0.28092798590660095,
+        0.27456000447273254
+      ],
+      "encode_v_cuda_ms": [
+        0.2734079957008362,
+        0.27478399872779846,
+        0.2727999985218048
+      ],
+      "decode_k_cuda_ms": [
+        0.3092480003833771,
+        0.30742400884628296,
+        0.30720001459121704
+      ],
+      "decode_v_cuda_ms": [
+        0.30822399258613586,
+        0.30723199248313904,
+        0.30636799335479736
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.7219200134277344,
+        0.7106559872627258,
+        0.7085440158843994
+      ],
+      "layer": 0,
+      "length": 4096,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.02608633615791366,
+      "v_rel_l2": 0.027043977946287042,
+      "attention_rel_l2": 0.050991780756604946,
+      "k_clip_fraction": 1.1920928955078125e-06,
+      "v_clip_fraction": 1.1920928955078125e-06,
+      "k_zero_fraction": 0.0005707740783691406,
+      "v_zero_fraction": 1.9788742065429688e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.10793600231409073,
+        0.10534399747848511,
+        0.10447999835014343
+      ],
+      "encode_v_cuda_ms": [
+        0.10665600001811981,
+        0.10380800068378448,
+        0.10239999741315842
+      ],
+      "decode_k_cuda_ms": [
+        0.08380799740552902,
+        0.08460800349712372,
+        0.08303999900817871
+      ],
+      "decode_v_cuda_ms": [
+        0.08211199939250946,
+        0.08191999793052673,
+        0.08124800026416779
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.4679679870605469,
+        0.4660800099372864,
+        0.46592000126838684
+      ],
+      "layer": 0,
+      "length": 4096,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.026547775871480606,
+      "v_rel_l2": 0.025969145876449024,
+      "attention_rel_l2": 0.0367268308695692,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0002918243408203125,
+      "v_zero_fraction": 5.7220458984375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.29286399483680725,
+        0.2746559977531433,
+        0.2670400142669678
+      ],
+      "encode_v_cuda_ms": [
+        0.2659839987754822,
+        0.266975998878479,
+        0.2650560140609741
+      ],
+      "decode_k_cuda_ms": [
+        0.30720001459121704,
+        0.3094399869441986,
+        0.3043519854545593
+      ],
+      "decode_v_cuda_ms": [
+        0.3041279911994934,
+        0.3028160035610199,
+        0.3020800054073334
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5171520113945007,
+        0.5158399939537048,
+        0.5149760246276855
+      ],
+      "layer": 18,
+      "length": 512,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026653202718358436,
+      "v_rel_l2": 0.02587650359415041,
+      "attention_rel_l2": 0.04253725972248172,
+      "k_clip_fraction": 1.9073486328125e-06,
+      "v_clip_fraction": 9.5367431640625e-06,
+      "k_zero_fraction": 0.0002918243408203125,
+      "v_zero_fraction": 5.7220458984375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.10278400033712387,
+        0.10035199671983719,
+        0.09808000177145004
+      ],
+      "encode_v_cuda_ms": [
+        0.09743999689817429,
+        0.0976639986038208,
+        0.09734400361776352
+      ],
+      "decode_k_cuda_ms": [
+        0.0796160027384758,
+        0.07884799689054489,
+        0.07884799689054489
+      ],
+      "decode_v_cuda_ms": [
+        0.07782399654388428,
+        0.07680000364780426,
+        0.07667200267314911
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.2756800055503845,
+        0.27238398790359497,
+        0.29120001196861267
+      ],
+      "layer": 18,
+      "length": 512,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.026545691783494012,
+      "v_rel_l2": 0.026281159223544653,
+      "attention_rel_l2": 0.04320320671913042,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.000274658203125,
+      "v_zero_fraction": 5.53131103515625e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.2887040078639984,
+        0.2812480032444,
+        0.2725119888782501
+      ],
+      "encode_v_cuda_ms": [
+        0.26633599400520325,
+        0.2662400007247925,
+        0.27427199482917786
+      ],
+      "decode_k_cuda_ms": [
+        0.31747201085090637,
+        0.3170880079269409,
+        0.3170880079269409
+      ],
+      "decode_v_cuda_ms": [
+        0.317440003156662,
+        0.31542399525642395,
+        0.31353598833084106
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5369920134544373,
+        0.5357760190963745,
+        0.5327039957046509
+      ],
+      "layer": 18,
+      "length": 512,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026668832840821194,
+      "v_rel_l2": 0.026331470110580527,
+      "attention_rel_l2": 0.04496642649950394,
+      "k_clip_fraction": 3.814697265625e-06,
+      "v_clip_fraction": 3.814697265625e-06,
+      "k_zero_fraction": 0.000274658203125,
+      "v_zero_fraction": 5.7220458984375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.10649599879980087,
+        0.10416000336408615,
+        0.1013759970664978
+      ],
+      "encode_v_cuda_ms": [
+        0.10239999741315842,
+        0.10143999755382538,
+        0.10239999741315842
+      ],
+      "decode_k_cuda_ms": [
+        0.0798719972372055,
+        0.07782399654388428,
+        0.07769600301980972
+      ],
+      "decode_v_cuda_ms": [
+        0.07872000336647034,
+        0.07782399654388428,
+        0.07680000364780426
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.2754560112953186,
+        0.2787199914455414,
+        0.2887679934501648
+      ],
+      "layer": 18,
+      "length": 512,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02669795840463056,
+      "v_rel_l2": 0.02598167499080706,
+      "attention_rel_l2": 0.040190098706638026,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0002727508544921875,
+      "v_zero_fraction": 4.38690185546875e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.2815999984741211,
+        0.26924800872802734,
+        0.26895999908447266
+      ],
+      "encode_v_cuda_ms": [
+        0.2664639949798584,
+        0.2662400007247925,
+        0.2640959918498993
+      ],
+      "decode_k_cuda_ms": [
+        0.3060159981250763,
+        0.30614399909973145,
+        0.30451199412345886
+      ],
+      "decode_v_cuda_ms": [
+        0.30691200494766235,
+        0.3051519989967346,
+        0.3041279911994934
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5194560289382935,
+        0.5160959959030151,
+        0.515999972820282
+      ],
+      "layer": 18,
+      "length": 512,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.02678185207606598,
+      "v_rel_l2": 0.026522589653118357,
+      "attention_rel_l2": 0.03691752307683107,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 3.814697265625e-06,
+      "k_zero_fraction": 0.0002727508544921875,
+      "v_zero_fraction": 4.76837158203125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.10371199995279312,
+        0.10035199671983719,
+        0.09830400347709656
+      ],
+      "encode_v_cuda_ms": [
+        0.09855999797582626,
+        0.0984639972448349,
+        0.09728000313043594
+      ],
+      "decode_k_cuda_ms": [
+        0.07964800298213959,
+        0.07872000336647034,
+        0.07782399654388428
+      ],
+      "decode_v_cuda_ms": [
+        0.0777600035071373,
+        0.07692799717187881,
+        0.07756800204515457
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.2744320034980774,
+        0.2743679881095886,
+        0.2815999984741211
+      ],
+      "layer": 18,
+      "length": 512,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02671698464967993,
+      "v_rel_l2": 0.026303626468051584,
+      "attention_rel_l2": 0.057057044114762964,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.000335693359375,
+      "v_zero_fraction": 6.198883056640625e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.2979840040206909,
+        0.27875199913978577,
+        0.2836480140686035
+      ],
+      "encode_v_cuda_ms": [
+        0.27033600211143494,
+        0.27136000990867615,
+        0.270112007856369
+      ],
+      "decode_k_cuda_ms": [
+        0.30720001459121704,
+        0.30617600679397583,
+        0.31065601110458374
+      ],
+      "decode_v_cuda_ms": [
+        0.31539198756217957,
+        0.3166399896144867,
+        0.31539198756217957
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5867519974708557,
+        0.5693439841270447,
+        0.5683199763298035
+      ],
+      "layer": 18,
+      "length": 2048,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026644775614715562,
+      "v_rel_l2": 0.02629196614710163,
+      "attention_rel_l2": 0.03907245478990313,
+      "k_clip_fraction": 1.430511474609375e-06,
+      "v_clip_fraction": 1.9073486328125e-06,
+      "k_zero_fraction": 0.000335693359375,
+      "v_zero_fraction": 6.151199340820312e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.10342399775981903,
+        0.10127999633550644,
+        0.09971199929714203
+      ],
+      "encode_v_cuda_ms": [
+        0.1000640019774437,
+        0.0982080027461052,
+        0.09795200079679489
+      ],
+      "decode_k_cuda_ms": [
+        0.08006399869918823,
+        0.08799999952316284,
+        0.07811199873685837
+      ],
+      "decode_v_cuda_ms": [
+        0.07884799689054489,
+        0.0785600021481514,
+        0.07782399654388428
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.3338240087032318,
+        0.3304319977760315,
+        0.3304319977760315
+      ],
+      "layer": 18,
+      "length": 2048,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02659054568635686,
+      "v_rel_l2": 0.02643793783204317,
+      "attention_rel_l2": 0.050585447946110425,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0003490447998046875,
+      "v_zero_fraction": 4.9591064453125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.2887679934501648,
+        0.2754560112953186,
+        0.27238398790359497
+      ],
+      "encode_v_cuda_ms": [
+        0.27136000990867615,
+        0.2696639895439148,
+        0.26998400688171387
+      ],
+      "decode_k_cuda_ms": [
+        0.3102720081806183,
+        0.31411200761795044,
+        0.30617600679397583
+      ],
+      "decode_v_cuda_ms": [
+        0.30617600679397583,
+        0.3070079982280731,
+        0.3065919876098633
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5703679919242859,
+        0.5725119709968567,
+        0.5662720203399658
+      ],
+      "layer": 18,
+      "length": 2048,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026677911324297456,
+      "v_rel_l2": 0.02641560115152439,
+      "attention_rel_l2": 0.04243510001619265,
+      "k_clip_fraction": 1.9073486328125e-06,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0003485679626464844,
+      "v_zero_fraction": 5.4836273193359375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.10239999741315842,
+        0.10041599720716476,
+        0.09891200065612793
+      ],
+      "encode_v_cuda_ms": [
+        0.09830400347709656,
+        0.09830400347709656,
+        0.09724800288677216
+      ],
+      "decode_k_cuda_ms": [
+        0.08089599758386612,
+        0.07974400371313095,
+        0.07875200361013412
+      ],
+      "decode_v_cuda_ms": [
+        0.0684799998998642,
+        0.06867200136184692,
+        0.06860800087451935
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.30105599761009216,
+        0.30105599761009216,
+        0.3092480003833771
+      ],
+      "layer": 18,
+      "length": 2048,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02663960248044372,
+      "v_rel_l2": 0.02629388011512009,
+      "attention_rel_l2": 0.05545514901989646,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.00032520294189453125,
+      "v_zero_fraction": 5.5789947509765625e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.28464001417160034,
+        0.27955201268196106,
+        0.27324798703193665
+      ],
+      "encode_v_cuda_ms": [
+        0.27955201268196106,
+        0.2768000066280365,
+        0.27299201488494873
+      ],
+      "decode_k_cuda_ms": [
+        0.3065919876098633,
+        0.3104639947414398,
+        0.3051519989967346
+      ],
+      "decode_v_cuda_ms": [
+        0.3051519989967346,
+        0.3184640109539032,
+        0.30476799607276917
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5677120089530945,
+        0.5694079995155334,
+        0.5804479718208313
+      ],
+      "layer": 18,
+      "length": 2048,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.02667623516658636,
+      "v_rel_l2": 0.026507665253267098,
+      "attention_rel_l2": 0.038936666396173235,
+      "k_clip_fraction": 4.76837158203125e-07,
+      "v_clip_fraction": 9.5367431640625e-07,
+      "k_zero_fraction": 0.00032520294189453125,
+      "v_zero_fraction": 5.7220458984375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.10425599664449692,
+        0.09964799880981445,
+        0.09830400347709656
+      ],
+      "encode_v_cuda_ms": [
+        0.09824000298976898,
+        0.09830400347709656,
+        0.09667199850082397
+      ],
+      "decode_k_cuda_ms": [
+        0.0798719972372055,
+        0.0692799985408783,
+        0.06950400024652481
+      ],
+      "decode_v_cuda_ms": [
+        0.06831999868154526,
+        0.06780800223350525,
+        0.06758400052785873
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.3031040132045746,
+        0.30105599761009216,
+        0.29900801181793213
+      ],
+      "layer": 18,
+      "length": 2048,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.026717003131551325,
+      "v_rel_l2": 0.02636211189375717,
+      "attention_rel_l2": 0.06524591106521932,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.00035119056701660156,
+      "v_zero_fraction": 5.936622619628906e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.29311999678611755,
+        0.2815679907798767,
+        0.2773439884185791
+      ],
+      "encode_v_cuda_ms": [
+        0.27267199754714966,
+        0.27372801303863525,
+        0.27350398898124695
+      ],
+      "decode_k_cuda_ms": [
+        0.3102720081806183,
+        0.3054080009460449,
+        0.3062080144882202
+      ],
+      "decode_v_cuda_ms": [
+        0.3049919903278351,
+        0.30582401156425476,
+        0.3051519989967346
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.6809599995613098,
+        0.6780800223350525,
+        0.6635519862174988
+      ],
+      "layer": 18,
+      "length": 4096,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026669430156519413,
+      "v_rel_l2": 0.026365818758040876,
+      "attention_rel_l2": 0.04823785597749918,
+      "k_clip_fraction": 9.5367431640625e-07,
+      "v_clip_fraction": 9.5367431640625e-07,
+      "k_zero_fraction": 0.00035119056701660156,
+      "v_zero_fraction": 5.888938903808594e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.10627199709415436,
+        0.10547199845314026,
+        0.10524799674749374
+      ],
+      "encode_v_cuda_ms": [
+        0.1013759970664978,
+        0.1013759970664978,
+        0.1013759970664978
+      ],
+      "decode_k_cuda_ms": [
+        0.08191999793052673,
+        0.08086399734020233,
+        0.08166400343179703
+      ],
+      "decode_v_cuda_ms": [
+        0.08089599758386612,
+        0.08089599758386612,
+        0.08089599758386612
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.4432640075683594,
+        0.4423680007457733,
+        0.42393600940704346
+      ],
+      "layer": 18,
+      "length": 4096,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.026650919226608255,
+      "v_rel_l2": 0.026481705933607262,
+      "attention_rel_l2": 0.07169053707870945,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0003502368927001953,
+      "v_zero_fraction": 4.696846008300781e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.2979840040206909,
+        0.2840319871902466,
+        0.2754560112953186
+      ],
+      "encode_v_cuda_ms": [
+        0.28547200560569763,
+        0.28467199206352234,
+        0.2816320061683655
+      ],
+      "decode_k_cuda_ms": [
+        0.3380799889564514,
+        0.319487988948822,
+        0.31625598669052124
+      ],
+      "decode_v_cuda_ms": [
+        0.3155840039253235,
+        0.31539198756217957,
+        0.31539198756217957
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.6951040029525757,
+        0.6912000179290771,
+        0.694271981716156
+      ],
+      "layer": 18,
+      "length": 4096,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.0267010779819986,
+      "v_rel_l2": 0.026447105772395722,
+      "attention_rel_l2": 0.04541018482998094,
+      "k_clip_fraction": 1.430511474609375e-06,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0003502368927001953,
+      "v_zero_fraction": 5.316734313964844e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.10956799983978271,
+        0.10547199845314026,
+        0.10572800040245056
+      ],
+      "encode_v_cuda_ms": [
+        0.1027199998497963,
+        0.10342399775981903,
+        0.10342399775981903
+      ],
+      "decode_k_cuda_ms": [
+        0.08374399691820145,
+        0.08297599852085114,
+        0.08191999793052673
+      ],
+      "decode_v_cuda_ms": [
+        0.08233600109815598,
+        0.08191999793052673,
+        0.08191999793052673
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.45158401131629944,
+        0.447488009929657,
+        0.44646400213241577
+      ],
+      "layer": 18,
+      "length": 4096,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02662795651372186,
+      "v_rel_l2": 0.026382459627795424,
+      "attention_rel_l2": 0.04956063668503594,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0003619194030761719,
+      "v_zero_fraction": 5.793571472167969e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.26182401180267334,
+        0.2460159957408905,
+        0.24371199309825897
+      ],
+      "encode_v_cuda_ms": [
+        0.2537919878959656,
+        0.2730880081653595,
+        0.2734079957008362
+      ],
+      "decode_k_cuda_ms": [
+        0.30617600679397583,
+        0.31539198756217957,
+        0.30720001459121704
+      ],
+      "decode_v_cuda_ms": [
+        0.30399999022483826,
+        0.3052479922771454,
+        0.3041279911994934
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.6778879761695862,
+        0.6809599995613098,
+        0.6789119839668274
+      ],
+      "layer": 18,
+      "length": 4096,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.02667501863191753,
+      "v_rel_l2": 0.026486071951697752,
+      "attention_rel_l2": 0.04225015389549728,
+      "k_clip_fraction": 7.152557373046875e-07,
+      "v_clip_fraction": 4.76837158203125e-07,
+      "k_zero_fraction": 0.0003619194030761719,
+      "v_zero_fraction": 5.984306335449219e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.10547199845314026,
+        0.10547199845314026,
+        0.10438399761915207
+      ],
+      "encode_v_cuda_ms": [
+        0.09728000313043594,
+        0.09625600278377533,
+        0.09625600278377533
+      ],
+      "decode_k_cuda_ms": [
+        0.07868800312280655,
+        0.07884799689054489,
+        0.07782399654388428
+      ],
+      "decode_v_cuda_ms": [
+        0.07782399654388428,
+        0.07820799946784973,
+        0.07878399640321732
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.43929600715637207,
+        0.4433920085430145,
+        0.44041600823402405
+      ],
+      "layer": 18,
+      "length": 4096,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.0261098884045591,
+      "v_rel_l2": 0.026651148560058898,
+      "attention_rel_l2": 0.041152246311043104,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.00034332275390625,
+      "v_zero_fraction": 1.9073486328125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.2783679962158203,
+        0.270687997341156,
+        0.26659199595451355
+      ],
+      "encode_v_cuda_ms": [
+        0.265855997800827,
+        0.26521599292755127,
+        0.26521599292755127
+      ],
+      "decode_k_cuda_ms": [
+        0.3081279993057251,
+        0.3084160089492798,
+        0.30508801341056824
+      ],
+      "decode_v_cuda_ms": [
+        0.3020800054073334,
+        0.3051519989967346,
+        0.3024959862232208
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5140479803085327,
+        0.5150719881057739,
+        0.5138559937477112
+      ],
+      "layer": 35,
+      "length": 512,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026285153861898357,
+      "v_rel_l2": 0.02732246945209329,
+      "attention_rel_l2": 0.053534750053191346,
+      "k_clip_fraction": 1.9073486328125e-05,
+      "v_clip_fraction": 1.33514404296875e-05,
+      "k_zero_fraction": 0.00034332275390625,
+      "v_zero_fraction": 1.52587890625e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.1032319962978363,
+        0.11059200018644333,
+        0.1013759970664978
+      ],
+      "encode_v_cuda_ms": [
+        0.09910400211811066,
+        0.10000000149011612,
+        0.09830400347709656
+      ],
+      "decode_k_cuda_ms": [
+        0.07923199981451035,
+        0.07955200225114822,
+        0.07795199751853943
+      ],
+      "decode_v_cuda_ms": [
+        0.07849600166082382,
+        0.07868800312280655,
+        0.07782399654388428
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.27750399708747864,
+        0.245728000998497,
+        0.2385919988155365
+      ],
+      "layer": 35,
+      "length": 512,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.0261908773866624,
+      "v_rel_l2": 0.026595902463379336,
+      "attention_rel_l2": 0.04600826627528502,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0003528594970703125,
+      "v_zero_fraction": 9.5367431640625e-06,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.2764799892902374,
+        0.26924800872802734,
+        0.26601600646972656
+      ],
+      "encode_v_cuda_ms": [
+        0.26419198513031006,
+        0.26521599292755127,
+        0.2651520073413849
+      ],
+      "decode_k_cuda_ms": [
+        0.30617600679397583,
+        0.3222399950027466,
+        0.3060480058193207
+      ],
+      "decode_v_cuda_ms": [
+        0.30483201146125793,
+        0.30508801341056824,
+        0.30316799879074097
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5181440114974976,
+        0.5139200091362,
+        0.516864001750946
+      ],
+      "layer": 35,
+      "length": 512,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026251577184587968,
+      "v_rel_l2": 0.02724358271504147,
+      "attention_rel_l2": 0.055953166967028886,
+      "k_clip_fraction": 1.33514404296875e-05,
+      "v_clip_fraction": 1.33514404296875e-05,
+      "k_zero_fraction": 0.000354766845703125,
+      "v_zero_fraction": 1.1444091796875e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.10265599936246872,
+        0.1013759970664978,
+        0.09932799637317657
+      ],
+      "encode_v_cuda_ms": [
+        0.0992640033364296,
+        0.11023999750614166,
+        0.10012800246477127
+      ],
+      "decode_k_cuda_ms": [
+        0.0791039988398552,
+        0.07708799839019775,
+        0.07779199630022049
+      ],
+      "decode_v_cuda_ms": [
+        0.07782399654388428,
+        0.07747200131416321,
+        0.07782399654388428
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.27606400847435,
+        0.2734079957008362,
+        0.2714560031890869
+      ],
+      "layer": 35,
+      "length": 512,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.026368362691328785,
+      "v_rel_l2": 0.026719336752294914,
+      "attention_rel_l2": 0.0578518928884933,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0002803802490234375,
+      "v_zero_fraction": 1.71661376953125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.24560000002384186,
+        0.23664000630378723,
+        0.24473600089550018
+      ],
+      "encode_v_cuda_ms": [
+        0.23558400571346283,
+        0.235167995095253,
+        0.23414400219917297
+      ],
+      "decode_k_cuda_ms": [
+        0.26950401067733765,
+        0.2693119943141937,
+        0.26947200298309326
+      ],
+      "decode_v_cuda_ms": [
+        0.2683199942111969,
+        0.26924800872802734,
+        0.2693119943141937
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.46000000834465027,
+        0.45558398962020874,
+        0.4638719856739044
+      ],
+      "layer": 35,
+      "length": 512,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026322663055446067,
+      "v_rel_l2": 0.027516844518497792,
+      "attention_rel_l2": 0.054432339069626,
+      "k_clip_fraction": 9.5367431640625e-06,
+      "v_clip_fraction": 1.33514404296875e-05,
+      "k_zero_fraction": 0.0002803802490234375,
+      "v_zero_fraction": 1.71661376953125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 524288,
+      "v_code_bytes": 524288,
+      "stored_bytes": 1048640,
+      "encode_k_cuda_ms": [
+        0.09110400080680847,
+        0.08870399743318558,
+        0.0870399996638298
+      ],
+      "encode_v_cuda_ms": [
+        0.0870399996638298,
+        0.08710400015115738,
+        0.08691199868917465
+      ],
+      "decode_k_cuda_ms": [
+        0.06972800195217133,
+        0.0687360018491745,
+        0.06940799951553345
+      ],
+      "decode_v_cuda_ms": [
+        0.06963200122117996,
+        0.0687360018491745,
+        0.06800000369548798
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.2539519965648651,
+        0.2674559950828552,
+        0.2717120051383972
+      ],
+      "layer": 35,
+      "length": 512,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.026231562918200793,
+      "v_rel_l2": 0.026752032974125043,
+      "attention_rel_l2": 0.054172736500264156,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.000362396240234375,
+      "v_zero_fraction": 1.8596649169921875e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.2590720057487488,
+        0.24268800020217896,
+        0.24048000574111938
+      ],
+      "encode_v_cuda_ms": [
+        0.25088000297546387,
+        0.2396160066127777,
+        0.23667199909687042
+      ],
+      "decode_k_cuda_ms": [
+        0.27136000990867615,
+        0.2703680098056793,
+        0.2693119943141937
+      ],
+      "decode_v_cuda_ms": [
+        0.2662400007247925,
+        0.2787199914455414,
+        0.3111039996147156
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5826560258865356,
+        0.5918400287628174,
+        0.5867519974708557
+      ],
+      "layer": 35,
+      "length": 2048,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.02666808978353131,
+      "v_rel_l2": 0.026714602361479312,
+      "attention_rel_l2": 0.05905269930585266,
+      "k_clip_fraction": 2.86102294921875e-06,
+      "v_clip_fraction": 2.86102294921875e-06,
+      "k_zero_fraction": 0.000362396240234375,
+      "v_zero_fraction": 1.8596649169921875e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.10688000172376633,
+        0.10310400277376175,
+        0.1021760031580925
+      ],
+      "encode_v_cuda_ms": [
+        0.10054399818181992,
+        0.10124800354242325,
+        0.10143999755382538
+      ],
+      "decode_k_cuda_ms": [
+        0.08195199817419052,
+        0.08207999914884567,
+        0.08089599758386612
+      ],
+      "decode_v_cuda_ms": [
+        0.08089599758386612,
+        0.08191999793052673,
+        0.08163200318813324
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.3389439880847931,
+        0.33689600229263306,
+        0.3378559947013855
+      ],
+      "layer": 35,
+      "length": 2048,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.026538996845420985,
+      "v_rel_l2": 0.02676550066541808,
+      "attention_rel_l2": 0.047538417227330654,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0003609657287597656,
+      "v_zero_fraction": 1.8596649169921875e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.2788800001144409,
+        0.289792001247406,
+        0.2812800109386444
+      ],
+      "encode_v_cuda_ms": [
+        0.27750399708747864,
+        0.274399995803833,
+        0.26848000288009644
+      ],
+      "decode_k_cuda_ms": [
+        0.30720001459121704,
+        0.30617600679397583,
+        0.31360000371932983
+      ],
+      "decode_v_cuda_ms": [
+        0.3028480112552643,
+        0.3049280047416687,
+        0.30403199791908264
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5703679919242859,
+        0.5625600218772888,
+        0.5611519813537598
+      ],
+      "layer": 35,
+      "length": 2048,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026531542050651728,
+      "v_rel_l2": 0.02668997369011879,
+      "attention_rel_l2": 0.06684466378674227,
+      "k_clip_fraction": 3.337860107421875e-06,
+      "v_clip_fraction": 3.337860107421875e-06,
+      "k_zero_fraction": 0.0003647804260253906,
+      "v_zero_fraction": 1.9073486328125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.0896959975361824,
+        0.08777599781751633,
+        0.08687999844551086
+      ],
+      "encode_v_cuda_ms": [
+        0.09830400347709656,
+        0.09907200187444687,
+        0.09830400347709656
+      ],
+      "decode_k_cuda_ms": [
+        0.09484799951314926,
+        0.08022399991750717,
+        0.07875200361013412
+      ],
+      "decode_v_cuda_ms": [
+        0.07817599922418594,
+        0.07804799824953079,
+        0.07884799689054489
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.32972800731658936,
+        0.32732799649238586,
+        0.2979840040206909
+      ],
+      "layer": 35,
+      "length": 2048,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.026279637034752973,
+      "v_rel_l2": 0.02675450846284357,
+      "attention_rel_l2": 0.044401094892021195,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0003819465637207031,
+      "v_zero_fraction": 1.811981201171875e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.24886399507522583,
+        0.24371199309825897,
+        0.2664639949798584
+      ],
+      "encode_v_cuda_ms": [
+        0.24639999866485596,
+        0.23756800591945648,
+        0.23926399648189545
+      ],
+      "decode_k_cuda_ms": [
+        0.27033600211143494,
+        0.27955201268196106,
+        0.2693119943141937
+      ],
+      "decode_v_cuda_ms": [
+        0.2662400007247925,
+        0.2673279941082001,
+        0.2662400007247925
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.5700799822807312,
+        0.562175989151001,
+        0.5611519813537598
+      ],
+      "layer": 35,
+      "length": 2048,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026670508019964217,
+      "v_rel_l2": 0.026702004467993434,
+      "attention_rel_l2": 0.0555225720782249,
+      "k_clip_fraction": 3.814697265625e-06,
+      "v_clip_fraction": 9.5367431640625e-07,
+      "k_zero_fraction": 0.000385284423828125,
+      "v_zero_fraction": 1.9073486328125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 2097152,
+      "v_code_bytes": 2097152,
+      "stored_bytes": 4194368,
+      "encode_k_cuda_ms": [
+        0.1013759970664978,
+        0.10035199671983719,
+        0.09814400225877762
+      ],
+      "encode_v_cuda_ms": [
+        0.09811200201511383,
+        0.09830400347709656,
+        0.09728000313043594
+      ],
+      "decode_k_cuda_ms": [
+        0.08089599758386612,
+        0.07887999713420868,
+        0.07820799946784973
+      ],
+      "decode_v_cuda_ms": [
+        0.07779199630022049,
+        0.07769600301980972,
+        0.07711999863386154
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.3232640027999878,
+        0.29977598786354065,
+        0.32624000310897827
+      ],
+      "layer": 35,
+      "length": 2048,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.026160686242197514,
+      "v_rel_l2": 0.026751057957999116,
+      "attention_rel_l2": 0.048920210509840335,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.00039267539978027344,
+      "v_zero_fraction": 1.6927719116210938e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.26236799359321594,
+        0.2549760043621063,
+        0.24371199309825897
+      ],
+      "encode_v_cuda_ms": [
+        0.2396160066127777,
+        0.23951999843120575,
+        0.23871999979019165
+      ],
+      "decode_k_cuda_ms": [
+        0.2712000012397766,
+        0.2691200077533722,
+        0.26713600754737854
+      ],
+      "decode_v_cuda_ms": [
+        0.2682879865169525,
+        0.26553601026535034,
+        0.26716798543930054
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.6347519755363464,
+        0.6276479959487915,
+        0.6225919723510742
+      ],
+      "layer": 35,
+      "length": 4096,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026752505964003137,
+      "v_rel_l2": 0.026761859520054034,
+      "attention_rel_l2": 0.03590947276615943,
+      "k_clip_fraction": 7.152557373046875e-07,
+      "v_clip_fraction": 1.1920928955078125e-06,
+      "k_zero_fraction": 0.00039267539978027344,
+      "v_zero_fraction": 1.6927719116210938e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.1064319983124733,
+        0.10441599786281586,
+        0.10547199845314026
+      ],
+      "encode_v_cuda_ms": [
+        0.10105600208044052,
+        0.10102400183677673,
+        0.10035199671983719
+      ],
+      "decode_k_cuda_ms": [
+        0.0798719972372055,
+        0.07884799689054489,
+        0.0788159966468811
+      ],
+      "decode_v_cuda_ms": [
+        0.07782399654388428,
+        0.07811199873685837,
+        0.07859200239181519
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.4485119879245758,
+        0.43724799156188965,
+        0.4413439929485321
+      ],
+      "layer": 35,
+      "length": 4096,
+      "test_seed": 2001,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.02654098191764838,
+      "v_rel_l2": 0.02674297218672701,
+      "attention_rel_l2": 0.05157567225264979,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0003886222839355469,
+      "v_zero_fraction": 2.193450927734375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.2549760043621063,
+        0.24396799504756927,
+        0.24031999707221985
+      ],
+      "encode_v_cuda_ms": [
+        0.24063999950885773,
+        0.23843200504779816,
+        0.2396160066127777
+      ],
+      "decode_k_cuda_ms": [
+        0.2693119943141937,
+        0.3033280074596405,
+        0.3020800054073334
+      ],
+      "decode_v_cuda_ms": [
+        0.3215999901294708,
+        0.319487988948822,
+        0.3038719892501831
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.6707199811935425,
+        0.68259197473526,
+        0.6707199811935425
+      ],
+      "layer": 35,
+      "length": 4096,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026727298178944786,
+      "v_rel_l2": 0.02670015439403699,
+      "attention_rel_l2": 0.06699111368776672,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 1.6689300537109375e-06,
+      "k_zero_fraction": 0.00038909912109375,
+      "v_zero_fraction": 2.193450927734375e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.10649599879980087,
+        0.10745599865913391,
+        0.10547199845314026
+      ],
+      "encode_v_cuda_ms": [
+        0.09964799880981445,
+        0.1003199964761734,
+        0.09993600100278854
+      ],
+      "decode_k_cuda_ms": [
+        0.08089599758386612,
+        0.08057600259780884,
+        0.08774399757385254
+      ],
+      "decode_v_cuda_ms": [
+        0.07846400141716003,
+        0.07875200361013412,
+        0.07817599922418594
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.44841599464416504,
+        0.4362240135669708,
+        0.4362240135669708
+      ],
+      "layer": 35,
+      "length": 4096,
+      "test_seed": 2002,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "immediate",
+      "k_rel_l2": 0.026460731163276904,
+      "v_rel_l2": 0.02677919460245491,
+      "attention_rel_l2": 0.05161505756837292,
+      "k_clip_fraction": 0.0,
+      "v_clip_fraction": 0.0,
+      "k_zero_fraction": 0.0004036426544189453,
+      "v_zero_fraction": 1.8358230590820312e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.26396799087524414,
+        0.24985599517822266,
+        0.2467840015888214
+      ],
+      "encode_v_cuda_ms": [
+        0.2439039945602417,
+        0.24268800020217896,
+        0.2425599992275238
+      ],
+      "decode_k_cuda_ms": [
+        0.2703999876976013,
+        0.2682879865169525,
+        0.2674559950828552
+      ],
+      "decode_v_cuda_ms": [
+        0.2826240062713623,
+        0.28169599175453186,
+        0.2797439992427826
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.6615039706230164,
+        0.6279039978981018,
+        0.6307839751243591
+      ],
+      "layer": 35,
+      "length": 4096,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    },
+    {
+      "variant": "offline",
+      "k_rel_l2": 0.026722637719568388,
+      "v_rel_l2": 0.02672276495574626,
+      "attention_rel_l2": 0.04632252154381613,
+      "k_clip_fraction": 9.5367431640625e-07,
+      "v_clip_fraction": 4.76837158203125e-07,
+      "k_zero_fraction": 0.0004057884216308594,
+      "v_zero_fraction": 1.9550323486328125e-05,
+      "k_scale_bytes": 32,
+      "v_scale_bytes": 32,
+      "k_code_bytes": 4194304,
+      "v_code_bytes": 4194304,
+      "stored_bytes": 8388672,
+      "encode_k_cuda_ms": [
+        0.10751999914646149,
+        0.10751999914646149,
+        0.10649599879980087
+      ],
+      "encode_v_cuda_ms": [
+        0.10047999769449234,
+        0.10153599828481674,
+        0.10140799731016159
+      ],
+      "decode_k_cuda_ms": [
+        0.08019199967384338,
+        0.08089599758386612,
+        0.08089599758386612
+      ],
+      "decode_v_cuda_ms": [
+        0.08070400357246399,
+        0.08057600259780884,
+        0.08191999793052673
+      ],
+      "decode_then_attention_cuda_ms": [
+        0.4679679870605469,
+        0.4556159973144531,
+        0.45497599244117737
+      ],
+      "layer": 35,
+      "length": 4096,
+      "test_seed": 2003,
+      "calibration_seeds": [
+        1001,
+        1002
+      ],
+      "fp8": "float8_e4m3fn",
+      "granularity": "head"
+    }
+  ]
+}
