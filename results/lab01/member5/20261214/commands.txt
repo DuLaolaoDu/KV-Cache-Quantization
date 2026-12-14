@@ -12,7 +12,7 @@ python analysis/scale_calibration_lab01.py
 
 # Formal matrix
 python analysis/scale_calibration_formal.py \
-  --output results/lab01/member5/scale-calibration-formal-20261214-v2.json
+  --output results/lab01/member5/20261214/scale-calibration-formal.json
 
 # Summary
 python analysis/summarize_scale_calibration.py

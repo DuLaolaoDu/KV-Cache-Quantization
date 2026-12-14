@@ -3,8 +3,8 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-src = Path("results/lab01/member5/scale-calibration-summary.csv")
-out = Path("results/lab01/member5/scale-calibration-attention.png")
+src = Path("results/lab01/member5/20261214/scale-calibration-summary.csv")
+out = Path("results/lab01/member5/20261214/scale-calibration-attention.png")
 
 rows = list(csv.DictReader(src.open(encoding="utf-8")))
 

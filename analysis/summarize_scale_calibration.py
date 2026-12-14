@@ -4,8 +4,8 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
-src = Path("results/lab01/member5/scale-calibration-formal-20261214-v2.json")
-out = Path("results/lab01/member5/scale-calibration-summary.csv")
+src = Path("results/lab01/member5/20261214/scale-calibration-formal.json")
+out = Path("results/lab01/member5/20261214/scale-calibration-summary.csv")
 
 data = json.loads(src.read_text())
 groups = defaultdict(list)

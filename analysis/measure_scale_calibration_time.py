@@ -71,7 +71,7 @@ for layer in LAYERS:
 from pathlib import Path
 
 output = Path(
-    "results/lab01/member5/scale-calibration-time-20261214-v2.json"
+    "results/lab01/member5/20261214/scale-calibration-time.json"
 )
 output.parent.mkdir(parents=True, exist_ok=True)
 
