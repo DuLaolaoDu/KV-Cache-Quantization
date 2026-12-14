@@ -65,5 +65,22 @@
     "未进行并发吞吐实验",
     "未进行生成质量评估",
     "未集成 vLLM 服务端 Scale"
-  ]
+  ],
+  "cross_length_generalization": {
+    "calibration_length": 512,
+    "test_lengths": [
+      512,
+      2048,
+      4096
+    ],
+    "rows": 54,
+    "variants": {
+      "immediate": 27,
+      "offline_512": 27
+    },
+    "failed_rows": 0,
+    "max_attention_rel_l2": 0.09164390134057608,
+    "max_k_clip_fraction": 0.00018024444580078125,
+    "max_v_clip_fraction": 3.0517578125e-05
+  }
 }

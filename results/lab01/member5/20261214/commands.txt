@@ -19,3 +19,7 @@ python analysis/summarize_scale_calibration.py
 
 # Calibration timing
 python analysis/measure_scale_calibration_time.py
+
+# Cross-length generalization
+python analysis/scale_calibration_cross_length.py \
+  --output results/lab01/member5/20261214/scale-calibration-cross-length.json

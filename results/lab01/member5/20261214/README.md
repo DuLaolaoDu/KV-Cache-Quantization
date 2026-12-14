@@ -107,6 +107,28 @@ offline 没有表现出相对 immediate 的一致 Attention 误差优势：
 
 本次没有观察到失效层。最差 offline 条件为 Layer 0、4096 Token、test seed 2001，Attention 相对 L2 约为 0.0831，仍低于 0.50 门限。
 
+
+## 跨长度泛化补充实验
+
+为验证短长度校准 Scale 是否能用于更长输入，额外固定使用 512 Token 校准集计算 offline Scale，再测试 512、2048、4096 Token。
+
+- 校准长度：512
+- 校准 seeds：1001、1002
+- 测试 seeds：2001、2002、2003
+- 层：0、18、35
+- 对照：immediate 与 offline_512
+- 结果条数：54
+- 失败条件：0
+
+`offline_512` 的最大 Attention 相对 L2 为 `0.09164`，低于 `0.50` 门限；最大 K/V 截断比例约为 `1.80e-4 / 3.05e-5`。
+
+因此，在本次模型、层、长度和 seed 条件下，512 Token 校准的 per-head E4M3 Scale 可以泛化到 2048 和 4096 Token 测试集。该结果不代表对其他模型、输入分布或更长上下文都成立。
+
+详细结果：
+
+- `scale-calibration-cross-length.json`
+- `scale-calibration-cross-length-summary.csv`
+
 ## 限制
 
 - 每种输入长度分别校准 Scale；
