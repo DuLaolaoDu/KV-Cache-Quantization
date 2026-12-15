@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "experiment": "lab01-scale-calibration-formal",
+  "git_commit": "016114f1cc8d379ec0be93dfdacbe06aee7ebe80",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "rows": 54,
+  "variants": {
+    "immediate": 27,
+    "offline": 27
+  },
+  "layers": [
+    0,
+    18,
+    35
+  ],
+  "lengths": [
+    512,
+    2048,
+    4096
+  ],
+  "calibration_seeds": [
+    1001,
+    1002
+  ],
+  "test_seeds": [
+    2001,
+    2002,
+    2003
+  ],
+  "failed_rows": 0,
+  "by_variant": {
+    "immediate": {
+      "rows": 27,
+      "max_k_rel_l2": 0.026717003131551325,
+      "max_v_rel_l2": 0.0269622288717084,
+      "max_attention_rel_l2": 0.07169053707870945,
+      "max_k_clip_fraction": 0.0,
+      "max_v_clip_fraction": 0.0,
+      "stored_bytes": [
+        1048640,
+        4194368,
+        8388672
+      ]
+    },
+    "offline": {
+      "rows": 27,
+      "max_k_rel_l2": 0.02678185207606598,
+      "max_v_rel_l2": 0.028267539401838456,
+      "max_attention_rel_l2": 0.08311064485272057,
+      "max_k_clip_fraction": 1.9073486328125e-05,
+      "max_v_clip_fraction": 3.0517578125e-05,
+      "stored_bytes": [
+        1048640,
+        4194368,
+        8388672
+      ]
+    }
+  },
+  "calibration_time_rows": 9,
+  "calibration_warmup": 1,
+  "calibration_repeats": 3,
+  "limitations": [
+    "每种输入长度分别计算 offline Scale",
+    "未测试跨长度复用同一 Scale",
+    "未进行并发吞吐实验",
+    "未进行生成质量评估",
+    "未集成 vLLM 服务端 Scale"
+  ],
+  "cross_length_generalization": {
+    "calibration_length": 512,
+    "test_lengths": [
+      512,
+      2048,
+      4096
+    ],
+    "rows": 54,
+    "variants": {
+      "immediate": 27,
+      "offline_512": 27
+    },
+    "failed_rows": 0,
+    "max_attention_rel_l2": 0.09164390134057608,
+    "max_k_clip_fraction": 0.00018024444580078125,
+    "max_v_clip_fraction": 3.0517578125e-05
+  }
+}

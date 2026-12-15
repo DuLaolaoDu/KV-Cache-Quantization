@@ -1,0 +1,25 @@
+# Environment
+python --version
+python -c "import torch, transformers; print(torch.__version__); print(transformers.__version__)"
+nvidia-smi
+
+# CPU tests
+python -m pytest -m student tests/student/test_lab01.py
+python -m pytest -m student tests/student/test_lab01_edges.py
+
+# Minimal validation
+python analysis/scale_calibration_lab01.py
+
+# Formal matrix
+python analysis/scale_calibration_formal.py \
+  --output results/lab01/member5/20261214/scale-calibration-formal.json
+
+# Summary
+python analysis/summarize_scale_calibration.py
+
+# Calibration timing
+python analysis/measure_scale_calibration_time.py
+
+# Cross-length generalization
+python analysis/scale_calibration_cross_length.py \
+  --output results/lab01/member5/20261214/scale-calibration-cross-length.json
